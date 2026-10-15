@@ -6,6 +6,8 @@ import me.danjono.inventoryrollback.config.MessageData;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
+import java.util.Collections;
 
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -44,12 +46,19 @@ public class Commands implements CommandExecutor, TabCompleter {
                 ((HelpSubCmd) this.subCommands.get("help")).sendHelp(sender);
                 return true;
             }
-            IRPCommand irpCmd = this.subCommands.get(args[0]);
+            String subcommand = args[0].toLowerCase(Locale.ROOT);
+            IRPCommand irpCmd = this.subCommands.get(subcommand);
             if (irpCmd != null) {
+                String permission = "restore".equals(subcommand) ? "viewbackups" : subcommand;
+                if (!sender.hasPermission("inventoryrollbackplus." + permission)) {
+                    sender.sendMessage(MessageData.getPluginPrefix() + MessageData.getNoPermission());
+                    return true;
+                }
                 irpCmd.onCommand(sender, cmd, label, args);
                 return true;
             }
             sender.sendMessage(MessageData.getPluginPrefix() + MessageData.getError());
+            ((HelpSubCmd) this.subCommands.get("help")).sendHelp(sender);
         }
         return true;
     }
@@ -58,12 +67,19 @@ public class Commands implements CommandExecutor, TabCompleter {
         if (args.length == 1) {
             ArrayList<String> suggestions = new ArrayList<>();
             for (String option : this.defaultOptions) {
-                if (option.startsWith(args[0].toLowerCase()) && commandSender.hasPermission("inventoryrollbackplus." + option))
+                String permission = "restore".equals(option) ? "viewbackups" : option;
+                if (option.startsWith(args[0].toLowerCase(Locale.ROOT)) && commandSender.hasPermission("inventoryrollbackplus." + permission))
                     suggestions.add(option);
             }
             return suggestions;
         } else if (args.length == 2) {
             String[] opts;
+
+            if (args[0].equalsIgnoreCase("help")) {
+                List<String> pages = ((HelpSubCmd) this.subCommands.get("help")).helpPages(commandSender);
+                pages.removeIf(page -> !page.startsWith(args[1].toLowerCase(Locale.ROOT)));
+                return pages;
+            }
 
             if ((args[0].equalsIgnoreCase("forcebackup") ||
                     args[0].equalsIgnoreCase("forcesave")) &&
@@ -81,7 +97,7 @@ public class Commands implements CommandExecutor, TabCompleter {
                 opts = null;
             }
 
-            if (opts == null) return null;
+            if (opts == null) return Collections.emptyList();
 
             ArrayList<String> suggestions = new ArrayList<>();
             for (String option : opts) {
@@ -90,6 +106,6 @@ public class Commands implements CommandExecutor, TabCompleter {
             }
             return suggestions;
         }
-        return null;
+        return Collections.emptyList();
     }
 }
