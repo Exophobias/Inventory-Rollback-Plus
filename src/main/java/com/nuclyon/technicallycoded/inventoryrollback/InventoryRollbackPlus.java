@@ -61,8 +61,8 @@ public class InventoryRollbackPlus extends InventoryRollback {
             return;
         }
         setVersion(nmsVersion);
-        InventoryRollback.setPackageVersion(nmsVersion.name());
-        getLogger().info("Using CraftBukkit version: " + getPackageVersion());
+        InventoryRollback.setPackageVersion(ServerVersionSupport.storageVersion(serverVersion, nmsVersion));
+        getLogger().info("Using item storage version: " + getPackageVersion());
 
         // Load Utils and Config after validating the runtime version.
         this.timeZoneUtil = new TimeZoneUtil();

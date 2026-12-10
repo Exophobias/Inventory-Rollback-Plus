@@ -249,5 +249,12 @@
         <java.version>25</java.version>
       </properties>
     </profile>
+    <profile>
+      <id>paper-26.4</id>
+      <properties>
+        <spigot.version>26.4-R0.1-SNAPSHOT</spigot.version>
+        <java.version>25</java.version>
+      </properties>
+    </profile>
   </profiles>
 </project>
