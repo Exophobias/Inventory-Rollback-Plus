@@ -61,7 +61,7 @@ public class InventoryRollbackPlus extends InventoryRollback {
             return;
         }
         setVersion(nmsVersion);
-        InventoryRollback.setPackageVersion(ServerVersionSupport.storageVersion(serverVersion, nmsVersion));
+        InventoryRollback.setPackageVersion(ServerVersionSupport.storageVersion(nmsVersion));
         getLogger().info("Using item storage version: " + getPackageVersion());
 
         // Load Utils and Config after validating the runtime version.

@@ -23,11 +23,12 @@ class ServerVersionSupportTest {
     void paper264UsesModernCodecsButHasItsOwnStorageMarker() {
         String server = "26.4-58-7996df6 (MC: 26.4)";
         BukkitVersion capabilities = ServerVersionSupport.resolve(server);
-        assertEquals(BukkitVersion.v26_R5, capabilities);
+        assertEquals(BukkitVersion.v26_R6, capabilities);
+        assertEquals(MCVersion.v26_4, capabilities.getMcVersions()[0]);
         assertTrue(capabilities.greaterOrEqThan(MCVersion.v1_20_4.toBukkitVersion()));
-        assertEquals("26.4", ServerVersionSupport.storageVersion(server, capabilities));
+        assertEquals("26.4", ServerVersionSupport.storageVersion(capabilities));
         String oldServer = "26.3-273-f9a9898 (MC: 26.3)";
-        assertEquals("v26_R5", ServerVersionSupport.storageVersion(oldServer, ServerVersionSupport.resolve(oldServer)));
+        assertEquals("v26_R5", ServerVersionSupport.storageVersion(ServerVersionSupport.resolve(oldServer)));
     }
 
     @Test
