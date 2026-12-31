@@ -38,9 +38,18 @@ class ServerVersionSupportTest {
     }
 
     @Test
+    void patchUsesReviewedCapabilitiesAndPreservesInventoryMarkers() {
+        var release = ServerVersionSupport.resolve("26.4.1-94-49db02f (MC: 26.4.1)");
+        assertEquals(BukkitVersion.v26_R6, release);
+        assertEquals("26.4", ServerVersionSupport.storageVersion(release));
+    }
+
+    @Test
     void unknownVersionsCannotSelectAnOlderCompatibilityBranch() {
         assertNull(ServerVersionSupport.resolve("26.5-1-deadbee (MC: 26.5)"));
-        assertNull(ServerVersionSupport.resolve("26.4.1-1-abcdef0 (MC: 26.4.1)"));
+        assertNull(ServerVersionSupport.resolve("26.4.2-1-abcdef0 (MC: 26.4.2)"));
+        assertNull(ServerVersionSupport.resolve("26.4.10-1-abcdef0 (MC: 26.4.10)"));
+        assertNull(ServerVersionSupport.resolve("26.5-1-abcdef0 (MC: 26.4.1)"));
         assertNull(ServerVersionSupport.resolve(null));
     }
 }
